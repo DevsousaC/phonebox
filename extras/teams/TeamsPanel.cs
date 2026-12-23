@@ -172,7 +172,7 @@ static class TeamsPanel
                         now.Add(id);
                         items.Add(Item(n.CreationTime.ToUnixTimeMilliseconds().ToString(), name));
                         // the ones that were there at the start are listed, without a notice
-                        if (seen != null && !seen.Contains(id)) Notify("Teams", name, "ok", 6);
+                        if (seen != null && !seen.Contains(id) && !Focus()) Notify("Teams", name, "ok", 6);
                     }
                     seen = now;
                 }
@@ -198,6 +198,15 @@ static class TeamsPanel
         foreach (var n in op.GetResults())
             try { if (n.AppInfo.AppUserModelId.IndexOf(app, StringComparison.OrdinalIgnoreCase) >= 0) r.Add(n); } catch { }
         return r.OrderByDescending(n => n.CreationTime).Take(MaxNotices).ToList();
+    }
+
+    // focus mode is on (../focus-mode keeps this event while it runs): notices are only listed, calls still ring
+    static bool Focus()
+    {
+        EventWaitHandle e;
+        if (!EventWaitHandle.TryOpenExisting("PhoneBoxFocus", out e)) return false;
+        e.Dispose();
+        return true;
     }
 
     static string From(UserNotification n)
