@@ -10,6 +10,7 @@ Claude has no link or shortcut for this, so the program presses the app's own bu
 ## Limits
 
 - Ending a call and the microphone need Claude open. With no call, `mic` does nothing.
+- `mic` tries for up to 5 seconds and checks that the button changed. The sound on mute is made by Claude itself.
 - **Starting a call is not confirmed yet**: the name of the start button is a guess in both languages. If it fails,
   `last-run.txt`, next to the program, says why; the names are at the top of `ClaudeCall.cs`.
 - Starting a call opens a new session, so Claude may show for a moment before the window you were in comes back.

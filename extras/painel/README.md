@@ -8,13 +8,13 @@ As páginas e os atalhos que servem em todos os computadores, para usar com o Ph
 | Meu painel (inicial) | Hora, clima, uso do PC, mídia tocando e volume do Spotify e do Brave |
 | Janelas | Posição da janela, áreas de trabalho e **Ver janelas** |
 | Escolher janela (subpágina) | A lista de janelas abertas: tocar em uma traz ela para a frente ([como funciona](../window-switcher/README.md)) |
-| Claude (subpágina) | Começar ou encerrar uma conversa por voz, microfone da conversa e abrir o app ([como funciona](../claude-call/README.md)) |
+| Claude (subpágina) | As sessões do Claude: tocar em uma abre ela no PC ([como funciona](../claude-sessions/README.md)). Ao lado, abrir o app, conversa por voz e microfone ([como funciona](../claude-call/README.md)) |
 | Painel de áudio | Volume por programa, microfone e controle de mídia |
 
 ## Como usar
 
-1. Compile o `WindowSwitcher.exe` com o [build.ps1](../window-switcher/build.ps1) e o `ClaudeCall.exe` com o
-   [build.ps1](../claude-call/build.ps1).
+1. Compile os três programas com os `build.ps1` das pastas [window-switcher](../window-switcher),
+   [claude-call](../claude-call) e [claude-sessions](../claude-sessions).
 2. Em `painel.json`, troque `C:\\CAMINHO\\` pelos caminhos do seu PC.
 3. Nas configurações do PhoneBox, abra **Avançado**, guarde uma cópia do JSON e coloque nele as `pages`, os
    `shortcuts` e o `homePage` (dentro de `display`) deste arquivo. Depois clique em **Aplicar JSON** e em **Salvar**.

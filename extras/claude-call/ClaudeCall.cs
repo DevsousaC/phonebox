@@ -46,10 +46,42 @@ static class ClaudeCall
 
     static bool Press(AutomationElement b)
     {
-        object p;
-        if (!b.TryGetCurrentPattern(InvokePattern.Pattern, out p)) return false;
-        ((InvokePattern)p).Invoke();
-        return true;
+        try
+        {
+            object p;
+            if (b.TryGetCurrentPattern(InvokePattern.Pattern, out p)) { ((InvokePattern)p).Invoke(); return true; }
+            if (b.TryGetCurrentPattern(TogglePattern.Pattern, out p)) { ((TogglePattern)p).Toggle(); return true; }
+        }
+        catch { }                        // the button was redrawn at that very moment
+        return false;
+    }
+
+    // Right after the accessibility wakes up, the button can be there and refuse the press: look again until it takes,
+    // and call it done only when the name changes (off <-> on).
+    static int Mic()
+    {
+        string before = null; bool pressed = false;
+        var t = Stopwatch.StartNew(); long wait = 0; int tries = 0;
+        while (t.ElapsedMilliseconds < 5000)
+        {
+            var m = Find(MicOff, MicOn);
+            string n = null;
+            try { if (m != null) n = m.Current.Name; } catch { }
+            if (n != null)
+            {
+                if (before == null) before = n;
+                else if (pressed && MicOff.Contains(n) != MicOff.Contains(before))
+                    return Say(0, "pressed: " + before + " (now: " + n + ", tries: " + tries + ")");
+                if (t.ElapsedMilliseconds >= wait && tries < 3 && Press(m))
+                {
+                    pressed = true; tries++;
+                    wait = t.ElapsedMilliseconds + 1500;   // time for the app to react before trying again
+                }
+            }
+            Thread.Sleep(120);
+        }
+        if (before == null) return Say(3, "no call: microphone button not found");
+        return Say(4, (pressed ? "pressed, but the button did not change: " : "could not press: ") + before);
     }
 
     // an open session has its title as a button, "<name>, rename session"; a new one does not have it
@@ -81,13 +113,7 @@ static class ClaudeCall
         {
             if (Windows().Count == 0 && what != "call") return Say(2, "Claude is not open");
             Find(End);                       // the first read only wakes up the app's accessibility
-            if (what == "mic")
-            {
-                var m = Find(MicOff, MicOn);
-                if (m == null) return Say(3, "no call: microphone button not found");
-                var n = m.Current.Name;
-                return Press(m) ? Say(0, "pressed: " + n) : Say(4, "could not press: " + n);
-            }
+            if (what == "mic") return Mic();
             var end = Find(End);
             if (what != "call")
             {
@@ -95,7 +121,16 @@ static class ClaudeCall
                 return Say(0, "end=" + (end != null) + " microphone=" + (m == null ? "no" : m.Current.Name)
                     + " start=" + (s == null ? "no" : s.Current.Name) + " session=" + InSession());
             }
-            if (end != null) return Press(end) ? Say(0, "call ended") : Say(4, "could not end the call");
+            if (end != null)
+            {
+                for (int i = 0; i < 20 && end != null; i++)   // same care as the microphone
+                {
+                    if (Press(end)) return Say(0, "call ended");
+                    Thread.Sleep(150);
+                    end = Find(End);
+                }
+                return Say(4, "could not end the call");
+            }
 
             var before = GetForegroundWindow();
             Process.Start(new ProcessStartInfo("claude://code/new") { UseShellExecute = true });
