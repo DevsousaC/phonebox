@@ -5,6 +5,7 @@
       "title": "Jogos",
       "icon": "🎮",
       "enabled": true,
+      "subPage": true,
       "widgets": [
         {
           "id": "shortcuts",
@@ -13,19 +14,175 @@
           "y": 0,
           "w": 12,
           "h": 6,
-          "options": { "columns": 2, "ids": ["lol", "valorant", "steam", "epic"] }
+          "options": {
+            "columns": 3,
+            "ids": [
+              "modo-jogo",
+              "discord-app",
+              "lol",
+              "valorant",
+              "steam",
+              "epic"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "modo-jogo",
+      "title": "Modo jogo",
+      "icon": "🎯",
+      "enabled": true,
+      "subPage": true,
+      "widgets": [
+        {
+          "id": "discord",
+          "type": "discord",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 6,
+          "options": {
+            "control": true,
+            "channels": true,
+            "notifications": false
+          }
+        },
+        {
+          "id": "mic",
+          "type": "microphone",
+          "x": 5,
+          "y": 0,
+          "w": 3,
+          "h": 3,
+          "options": {
+            "title": "Meu microfone",
+            "layout": "mute"
+          }
+        },
+        {
+          "id": "vol-discord",
+          "type": "app-volume",
+          "x": 8,
+          "y": 0,
+          "w": 4,
+          "h": 3,
+          "options": {
+            "title": "Volume do Discord",
+            "application": "Discord"
+          }
+        },
+        {
+          "id": "st-ping",
+          "type": "stat",
+          "x": 5,
+          "y": 3,
+          "w": 3,
+          "h": 1,
+          "options": {
+            "metric": "ping"
+          }
+        },
+        {
+          "id": "st-cpu",
+          "type": "stat",
+          "x": 5,
+          "y": 4,
+          "w": 3,
+          "h": 1,
+          "options": {
+            "metric": "cpu"
+          }
+        },
+        {
+          "id": "st-ram",
+          "type": "stat",
+          "x": 5,
+          "y": 5,
+          "w": 3,
+          "h": 1,
+          "options": {
+            "metric": "ram"
+          }
+        },
+        {
+          "id": "st-gpu",
+          "type": "stat",
+          "x": 8,
+          "y": 3,
+          "w": 4,
+          "h": 1,
+          "options": {
+            "metric": "gpu"
+          }
+        },
+        {
+          "id": "st-gput",
+          "type": "stat",
+          "x": 8,
+          "y": 4,
+          "w": 4,
+          "h": 1,
+          "options": {
+            "metric": "gputemp"
+          }
+        },
+        {
+          "id": "hora",
+          "type": "clock",
+          "x": 8,
+          "y": 5,
+          "w": 4,
+          "h": 1,
+          "options": {
+            "status": false,
+            "weather": false,
+            "date": false
+          }
         }
       ]
     }
   ],
   "shortcuts": [
     {
+      "id": "ir-jogos",
+      "label": "Jogos",
+      "icon": "🎮",
+      "color": "#6d5bd0",
+      "cmd": "",
+      "toggle": false,
+      "subPage": "jogos",
+      "subPageHold": false
+    },
+    {
+      "id": "modo-jogo",
+      "label": "Modo jogo",
+      "icon": "🎯",
+      "color": "#6d5bd0",
+      "cmd": "",
+      "toggle": false,
+      "subPage": "modo-jogo",
+      "subPageHold": false
+    },
+    {
+      "id": "discord-app",
+      "label": "Discord",
+      "icon": "💬",
+      "color": "#5865f2",
+      "cmd": "C:\\CAMINHO\\Discord\\Update.exe",
+      "args": "--processStart Discord.exe",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
       "id": "lol",
       "label": "League of Legends",
       "icon": "⚔️",
       "color": "#c89b3c",
       "cmd": "C:\\Riot Games\\VALORANT\\Riot Client\\RiotClientServices.exe",
-      "args": "--launch-product=league_of_legends --launch-patchline=live"
+      "args": "--launch-product=league_of_legends --launch-patchline=live",
+      "toggle": false,
+      "subPageHold": false
     },
     {
       "id": "valorant",
@@ -33,21 +190,27 @@
       "icon": "🎯",
       "color": "#ff4655",
       "cmd": "C:\\Riot Games\\VALORANT\\Riot Client\\RiotClientServices.exe",
-      "args": "--launch-product=valorant --launch-patchline=live"
+      "args": "--launch-product=valorant --launch-patchline=live",
+      "toggle": false,
+      "subPageHold": false
     },
     {
       "id": "steam",
       "label": "Steam",
       "icon": "🎮",
       "color": "#1b6fa8",
-      "cmd": "C:\\Program Files (x86)\\Steam\\Steam.exe"
+      "cmd": "C:\\Program Files (x86)\\Steam\\Steam.exe",
+      "toggle": false,
+      "subPageHold": false
     },
     {
       "id": "epic",
       "label": "Epic Games",
       "icon": "🕹️",
       "color": "#6b7280",
-      "cmd": "C:\\Program Files\\Epic Games\\Launcher\\Portal\\Binaries\\Win64\\EpicGamesLauncher.exe"
+      "cmd": "C:\\Program Files\\Epic Games\\Launcher\\Portal\\Binaries\\Win64\\EpicGamesLauncher.exe",
+      "toggle": false,
+      "subPageHold": false
     }
   ]
 }

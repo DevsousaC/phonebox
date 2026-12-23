@@ -219,7 +219,7 @@ Musl Linux (such as Alpine) has no release build. See the [full compatibility ta
 
 The [UMIDIGI BISON extras](extras/umidigi-bison) contain the reversible, no-root tune-up used on the original development phone.
 
-This fork adds a [window switcher](extras/window-switcher): pick an open window on the phone and it comes to the front on the PC. Its panel pages are in [extras/painel](extras/painel).
+This fork adds a [window switcher](extras/window-switcher): pick an open window on the phone and it comes to the front on the PC. It also has [keys for Claude's voice call](extras/claude-call). Its panel pages are in [extras/painel](extras/painel).
 
 ## Community add-ons
 
