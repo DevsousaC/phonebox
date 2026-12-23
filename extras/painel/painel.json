@@ -169,6 +169,38 @@
       ]
     },
     {
+      "id": "teams",
+      "title": "Teams",
+      "icon": "💬",
+      "enabled": true,
+      "widgets": [
+        {
+          "id": "agenda",
+          "type": "agenda",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 6,
+          "options": {
+            "title": "Agenda",
+            "days": 2
+          }
+        },
+        {
+          "id": "avisos",
+          "type": "html",
+          "x": 5,
+          "y": 0,
+          "w": 7,
+          "h": 6,
+          "options": {
+            "transparent": true,
+            "html": "<style>\nhtml,body{height:100%}\n::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.25);border-radius:2px}\nbody{margin:0;color:#eef2f6}\n#w{box-sizing:border-box;height:100%;display:flex;flex-direction:column;padding:2px 4px 4px}\n#n{flex:none;align-self:flex-start;font-size:15px;font-weight:600;color:#b9bbf5;padding:7px 12px;border-radius:12px;background:rgba(10,14,18,.85);margin-bottom:8px}\n#g{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:7px}\n.a{flex:none;display:flex;align-items:center;gap:12px;min-height:54px;box-sizing:border-box;padding:6px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(20,25,31,.88)}\n.a i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#464775;font-style:normal;font-weight:700;font-size:15px}\n.a b{flex:1;min-width:0;font-size:17px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.a small{flex:none;font-size:13px;color:#aeb9c3}\n.v{margin:auto;color:#9fb0bf;font-size:16px;text-align:center}\n#c{display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:20px;border:2px solid #7b7ff0;background:rgba(38,39,84,.92);padding:14px;animation:p 1.4s infinite}\n@keyframes p{50%{border-color:rgba(123,127,240,.25)}}\n#c span{font-size:15px;color:#c5c7fa}\n#c b{font-size:28px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n#k{display:flex;gap:14px;width:100%;margin-top:16px}\nbutton{all:unset;flex:1;box-sizing:border-box;cursor:pointer;height:84px;border-radius:20px;text-align:center;font-size:21px;font-weight:700;color:#fff;-webkit-tap-highlight-color:transparent}\nbutton:active{filter:brightness(1.4)}\n#y{background:#1f8a4c}#x{background:#c4314b}\n.wait button{opacity:.45;pointer-events:none}\n.ring #c{display:flex}.ring #n,.ring #g{display:none}\n</style>\n<div id=\"w\"><span id=\"n\">Teams</span><div id=\"g\"></div>\n<div id=\"c\"><span id=\"s\">Chamada do Teams</span><b id=\"who\"></b><div id=\"k\"><button id=\"x\">Recusar</button><button id=\"y\">Aceitar</button></div></div></div>\n<script>\nvar $=function(i){return document.getElementById(i)},w=$('w'),g=$('g'),n=$('n'),c=$('c'),timer;\nfunction el(t,k,x){var e=document.createElement(t);if(k)e.className=k;if(x)e.textContent=x;return e}\nfunction hora(ms){var d=new Date(ms),z=function(x){return ('0'+x).slice(-2)},h=z(d.getHours())+':'+z(d.getMinutes());return d.toDateString()===new Date().toDateString()?h:z(d.getDate())+'/'+z(d.getMonth()+1)+' '+h}\nfunction espera(t){clearTimeout(timer);c.classList.toggle('wait',!!t);$('s').textContent=t||'Chamada do Teams';if(t)timer=setTimeout(function(){espera('')},6000)}\n// um toque so: os botoes travam ate a chamada sumir ou passarem 6 segundos\n$('y').onclick=function(){espera('Atendendo…');phonebox.run('teams-accept')};\n$('x').onclick=function(){espera('Recusando…');phonebox.run('teams-decline')};\nfunction draw(l){\n var call=l.filter(function(i){return i.label==='call'})[0],a=l.filter(function(i){return i.label!=='call'});\n if(!call||!w.classList.contains('ring'))espera('');\n w.classList.toggle('ring',!!call);if(call)$('who').textContent=call.value;\n n.textContent=a.length?a.length+(a.length>1?' avisos do Teams':' aviso do Teams'):'Teams';\n g.textContent='';\n if(!a.length)g.append(el('div','v','Nenhum aviso agora'));\n // os nomes entram sempre como texto, nunca como HTML\n a.forEach(function(i){var r=el('div','a');r.append(el('i','',String(i.value).charAt(0).toUpperCase()),el('b','',i.value),el('small','',hora(+i.label)));g.append(r)});\n}\ndraw([]);\nphonebox.on('push',function(p){p=(p&&p.items)||p||{};var d=p.teams;d=d&&(d.data||d);draw((d&&d.items)||[])});\n</script>\n"
+          }
+        }
+      ]
+    },
+    {
       "id": "janelas-lista",
       "title": "Escolher janela",
       "icon": "🗂️",
@@ -535,6 +567,26 @@
         "max": 4294967295,
         "step": 1
       }
+    },
+    {
+      "id": "teams-accept",
+      "label": "Aceitar chamada",
+      "icon": "📞",
+      "color": "#1f8a4c",
+      "cmd": "C:\\CAMINHO\\TeamsPanel.exe",
+      "args": "accept",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "teams-decline",
+      "label": "Recusar chamada",
+      "icon": "📵",
+      "color": "#c4314b",
+      "cmd": "C:\\CAMINHO\\TeamsPanel.exe",
+      "args": "decline",
+      "toggle": false,
+      "subPageHold": false
     }
   ]
 }
