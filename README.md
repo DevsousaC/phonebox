@@ -219,6 +219,8 @@ Musl Linux (such as Alpine) has no release build. See the [full compatibility ta
 
 The [UMIDIGI BISON extras](extras/umidigi-bison) contain the reversible, no-root tune-up used on the original development phone.
 
+This fork adds a [window switcher](extras/window-switcher): pick an open window on the phone and it comes to the front on the PC. Its panel pages are in [extras/painel](extras/painel).
+
 ## Community add-ons
 
 Add-ons by other people extend PhoneBox: a GNOME top-bar applet, an ESP32 touchscreen, an iPhone app, a homelab

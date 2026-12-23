@@ -1,0 +1,29 @@
+# Painel
+
+As páginas e os atalhos que servem em todos os computadores, para usar com o PhoneBox 0.13 no Windows:
+
+| Página | O que tem |
+|---|---|
+| Botões | Spotify, OBS, Claude, Brave, VS Code, print da tela e bloquear o PC |
+| Meu painel | Hora, clima, uso do PC, mídia tocando e volume do Spotify e do Brave |
+| Janelas | Posição da janela, áreas de trabalho e **Ver janelas** |
+| Escolher janela (subpágina) | A lista de janelas abertas: tocar em uma traz ela para a frente ([como funciona](../window-switcher/README.md)) |
+| Áudio, controles do computador e música | As páginas do visual *Painel de controle* do PhoneBox |
+
+## Como usar
+
+1. Compile o `WindowSwitcher.exe` com o [build.ps1](../window-switcher/build.ps1).
+2. Em `painel.json`, troque `C:\\CAMINHO\\` pelos caminhos do seu PC.
+3. Nas configurações do PhoneBox, abra **Avançado**, guarde uma cópia do JSON e coloque nele as `pages` e os
+   `shortcuts` deste arquivo. Depois clique em **Aplicar JSON** e em **Salvar**.
+
+O arquivo não tem chaves, endereços nem dados de conta. Não envie o seu `config.json` inteiro para um repositório: ele
+guarda senhas e chaves.
+
+## Branches
+
+- `main`: a base, com o que é útil em todos os computadores.
+- `pessoal`: a base e o que é só do computador de casa.
+- `trabalho`: a base e o que é só do notebook do trabalho.
+
+O que servir nos dois lados entra na `main` e depois vai para as outras com `git merge main`.

@@ -1,0 +1,50 @@
+<style>
+body{overflow-y:auto!important}
+#g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:2px}
+button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;min-height:76px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);overflow:hidden;cursor:pointer}
+button:active{background:rgba(45,212,191,.3)}
+.on{border:2px solid #2dd4bf;background:rgba(45,212,191,.14)}
+.min{opacity:.6}
+i{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:700 18px sans-serif;color:#fff}
+span{min-width:0}
+b,small{display:block;overflow:hidden;text-overflow:ellipsis}
+b{font-size:14px;white-space:nowrap}
+small{font-size:12px;line-height:1.25;color:#b6c0ca;max-height:2.5em}
+#v{text-align:center;padding:30px;color:#b6c0ca}
+</style>
+<div id="g"></div><div id="v"></div>
+<script>
+var pt = /^pt/i.test(navigator.language);
+var T = pt
+  ? { empty: 'Toque em Atualizar para ver as janelas', refresh: 'Atualizar', hint: 'Ler as janelas de novo', min: '(minimizada) ' }
+  : { empty: 'Tap Refresh to see the windows', refresh: 'Refresh', hint: 'Read the windows again', min: '(minimized) ' };
+// nicer names for some process names; any other is shown as it is
+var names = { brave: 'Brave', chrome: 'Chrome', msedge: 'Edge', firefox: 'Firefox', explorer: 'Explorer', Code: 'VS Code', obs64: 'OBS', WindowsTerminal: 'Terminal' };
+var g = document.getElementById('g'), v = document.getElementById('v');
+v.textContent = T.empty;
+function colour(s) { for (var h = 0, i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return 'hsl(' + h + ',55%,42%)'; }
+function el(tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
+function card(letter, app, title, cls, tap) {
+  var b = el('button', '', cls), i = el('i', letter), s = el('span');
+  i.style.background = colour(app);
+  s.append(el('b', app), el('small', title));
+  b.append(i, s);
+  b.onclick = tap;
+  g.append(b);
+}
+phonebox.on('push', function (p) {
+  p = (p && p.items) || p || {};
+  var d = p['window-switcher'];
+  d = d && (d.data || d);
+  var list = (d && d.items) || [];
+  g.textContent = '';
+  v.style.display = list.length ? 'none' : '';
+  list.forEach(function (w) {
+    var a = String(w.label).split('\u00a6'), x = String(w.value), id = parseInt(x, 10), mark = x.slice(-1);
+    var app = names[a[0]] || a[0] || '?';
+    card(app.charAt(0).toUpperCase(), app, (mark === '-' ? T.min : '') + a.slice(1).join(' '),
+      mark === '*' ? 'on' : mark === '-' ? 'min' : '', function () { phonebox.run('window-go', id); });
+  });
+  card('\u21bb', T.refresh, T.hint, '', function () { phonebox.run('window-go'); });
+});
+</script>

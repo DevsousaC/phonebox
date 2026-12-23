@@ -1,0 +1,529 @@
+{
+  "pages": [
+    {
+      "id": "deck",
+      "title": "Botões",
+      "icon": "🎛️",
+      "enabled": true,
+      "widgets": [
+        {
+          "id": "shortcuts",
+          "type": "shortcuts",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 6,
+          "options": {
+            "columns": 4,
+            "ids": [
+              "spotify",
+              "obs-studio",
+              "claude-app",
+              "brave",
+              "vscode",
+              "snip",
+              "lock"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "meu-painel",
+      "title": "Meu painel",
+      "icon": "📊",
+      "enabled": true,
+      "widgets": [
+        {
+          "id": "clock",
+          "type": "clock",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "h": 4,
+          "options": {
+            "status": true,
+            "weather": true
+          }
+        },
+        {
+          "id": "media",
+          "type": "media",
+          "x": 4,
+          "y": 0,
+          "w": 4,
+          "h": 4
+        },
+        {
+          "id": "meters",
+          "type": "meters",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "h": 2
+        },
+        {
+          "id": "stat",
+          "type": "stat",
+          "x": 0,
+          "y": 4,
+          "w": 2,
+          "h": 1,
+          "options": {
+            "metric": "cpu"
+          }
+        },
+        {
+          "id": "stat-2",
+          "type": "stat",
+          "x": 2,
+          "y": 4,
+          "w": 2,
+          "h": 1,
+          "options": {
+            "metric": "gpu"
+          }
+        },
+        {
+          "id": "stat-3",
+          "type": "stat",
+          "x": 0,
+          "y": 5,
+          "w": 2,
+          "h": 1,
+          "options": {
+            "metric": "ram"
+          }
+        },
+        {
+          "id": "stat-4",
+          "type": "stat",
+          "x": 2,
+          "y": 5,
+          "w": 2,
+          "h": 1,
+          "options": {
+            "metric": "net"
+          }
+        },
+        {
+          "id": "app-volume",
+          "type": "app-volume",
+          "x": 8,
+          "y": 0,
+          "w": 4,
+          "h": 3,
+          "options": {
+            "title": "Spotify",
+            "application": "Spotify"
+          }
+        },
+        {
+          "id": "app-volume-2",
+          "type": "app-volume",
+          "x": 8,
+          "y": 3,
+          "w": 4,
+          "h": 3,
+          "options": {
+            "title": "Brave",
+            "application": "Brave"
+          }
+        }
+      ]
+    },
+    {
+      "id": "janelas",
+      "title": "Janelas",
+      "icon": "🪟",
+      "enabled": true,
+      "widgets": [
+        {
+          "id": "shortcuts",
+          "type": "shortcuts",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 6,
+          "options": {
+            "columns": 4,
+            "ids": [
+              "jan-esq",
+              "jan-max",
+              "jan-dir",
+              "jan-min",
+              "area-ant",
+              "area-prox",
+              "area-nova",
+              "area-fechar",
+              "jan-ver",
+              "jan-ultima",
+              "jan-desktop",
+              "jan-layout"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "janelas-lista",
+      "title": "Escolher janela",
+      "icon": "🗂️",
+      "enabled": true,
+      "subPage": true,
+      "widgets": [
+        {
+          "id": "html",
+          "type": "html",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 6,
+          "options": {
+            "html": "<style>\nbody{overflow-y:auto!important}\n#g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:2px}\nbutton{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;min-height:76px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);overflow:hidden;cursor:pointer}\nbutton:active{background:rgba(45,212,191,.3)}\n.on{border:2px solid #2dd4bf;background:rgba(45,212,191,.14)}\n.min{opacity:.6}\ni{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:700 18px sans-serif;color:#fff}\nspan{min-width:0}\nb,small{display:block;overflow:hidden;text-overflow:ellipsis}\nb{font-size:14px;white-space:nowrap}\nsmall{font-size:12px;line-height:1.25;color:#b6c0ca;max-height:2.5em}\n#v{text-align:center;padding:30px;color:#b6c0ca}\n</style>\n<div id=\"g\"></div><div id=\"v\"></div>\n<script>\nvar pt = /^pt/i.test(navigator.language);\nvar T = pt\n  ? { empty: 'Toque em Atualizar para ver as janelas', refresh: 'Atualizar', hint: 'Ler as janelas de novo', min: '(minimizada) ' }\n  : { empty: 'Tap Refresh to see the windows', refresh: 'Refresh', hint: 'Read the windows again', min: '(minimized) ' };\n// nicer names for some process names; any other is shown as it is\nvar names = { brave: 'Brave', chrome: 'Chrome', msedge: 'Edge', firefox: 'Firefox', explorer: 'Explorer', Code: 'VS Code', obs64: 'OBS', WindowsTerminal: 'Terminal' };\nvar g = document.getElementById('g'), v = document.getElementById('v');\nv.textContent = T.empty;\nfunction colour(s) { for (var h = 0, i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return 'hsl(' + h + ',55%,42%)'; }\nfunction el(tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }\nfunction card(letter, app, title, cls, tap) {\n  var b = el('button', '', cls), i = el('i', letter), s = el('span');\n  i.style.background = colour(app);\n  s.append(el('b', app), el('small', title));\n  b.append(i, s);\n  b.onclick = tap;\n  g.append(b);\n}\nphonebox.on('push', function (p) {\n  p = (p && p.items) || p || {};\n  var d = p['window-switcher'];\n  d = d && (d.data || d);\n  var list = (d && d.items) || [];\n  g.textContent = '';\n  v.style.display = list.length ? 'none' : '';\n  list.forEach(function (w) {\n    var a = String(w.label).split('\\u00a6'), x = String(w.value), id = parseInt(x, 10), mark = x.slice(-1);\n    var app = names[a[0]] || a[0] || '?';\n    card(app.charAt(0).toUpperCase(), app, (mark === '-' ? T.min : '') + a.slice(1).join(' '),\n      mark === '*' ? 'on' : mark === '-' ? 'min' : '', function () { phonebox.run('window-go', id); });\n  });\n  card('\\u21bb', T.refresh, T.hint, '', function () { phonebox.run('window-go'); });\n});\n</script>\n",
+            "transparent": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "painel-de-udio",
+      "title": "Painel de áudio",
+      "icon": "🎛️",
+      "enabled": true,
+      "widgets": [
+        {
+          "id": "audio-mixer",
+          "type": "audio-mixer",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 6,
+          "options": {
+            "title": "",
+            "application": "",
+            "layout": "horizontal",
+            "routeOutput": false,
+            "meterStyle": "bar"
+          }
+        },
+        {
+          "id": "microphone",
+          "type": "microphone",
+          "x": 6,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "options": {
+            "title": "",
+            "device": "",
+            "layout": "classic"
+          }
+        },
+        {
+          "id": "media-remote",
+          "type": "media-remote",
+          "x": 6,
+          "y": 3,
+          "w": 6,
+          "h": 3,
+          "options": {
+            "title": "",
+            "hideTitle": false,
+            "player": "",
+            "showSources": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "controles-do-computador",
+      "title": "Controles do computador",
+      "icon": "🎛️",
+      "enabled": true,
+      "widgets": [
+        {
+          "id": "app-dock",
+          "type": "app-dock",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 6,
+          "options": {
+            "title": "",
+            "ids": []
+          }
+        },
+        {
+          "id": "brightness",
+          "type": "brightness",
+          "x": 6,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "options": {
+            "title": "",
+            "device": ""
+          }
+        },
+        {
+          "id": "audio-profiles",
+          "type": "audio-profiles",
+          "x": 6,
+          "y": 3,
+          "w": 6,
+          "h": 3,
+          "options": {
+            "title": ""
+          }
+        }
+      ]
+    },
+    {
+      "id": "painel-de-m-sica",
+      "title": "Painel de música",
+      "icon": "🎛️",
+      "enabled": true,
+      "widgets": [
+        {
+          "id": "media-remote",
+          "type": "media-remote",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "h": 6,
+          "options": {
+            "title": "",
+            "hideTitle": false,
+            "player": "",
+            "showSources": false
+          }
+        },
+        {
+          "id": "media-queue",
+          "type": "media-queue",
+          "x": 6,
+          "y": 0,
+          "w": 6,
+          "h": 3,
+          "options": {
+            "title": "",
+            "covers": true,
+            "controls": true
+          }
+        },
+        {
+          "id": "soundboard",
+          "type": "soundboard",
+          "x": 6,
+          "y": 3,
+          "w": 6,
+          "h": 3,
+          "options": {
+            "title": ""
+          }
+        }
+      ]
+    }
+  ],
+  "shortcuts": [
+    {
+      "id": "spotify",
+      "label": "Spotify",
+      "icon": "🎧",
+      "color": "#1db954",
+      "cmd": "spotify:",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "obs-studio",
+      "label": "OBS",
+      "icon": "🎥",
+      "color": "#6d5bd0",
+      "cmd": "shell:AppsFolder\\{6D809377-6AF0-444B-8957-A3773F02200E}\\obs-studio\\bin\\64bit\\obs64.exe",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "claude-app",
+      "label": "Claude",
+      "icon": "🤖",
+      "color": "#d97757",
+      "cmd": "shell:AppsFolder\\Claude_pzs8sxrjxfjjc!Claude",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "brave",
+      "label": "Brave",
+      "icon": "🌐",
+      "color": "#fb542b",
+      "cmd": "C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "vscode",
+      "label": "VS Code",
+      "icon": "📝",
+      "color": "#2f80ed",
+      "cmd": "C:\\CAMINHO\\Code.exe",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "snip",
+      "label": "Print da tela",
+      "icon": "✂️",
+      "color": "#14b8a6",
+      "cmd": "ms-screenclip:",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "lock",
+      "label": "Bloquear PC",
+      "icon": "🔒",
+      "color": "#ef4444",
+      "cmd": "builtin:lock",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "jan-esq",
+      "label": "Metade esquerda",
+      "icon": "⬅️",
+      "color": "#2f80ed",
+      "cmd": "builtin:keys",
+      "args": "win+left",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "jan-max",
+      "label": "Maximizar",
+      "icon": "⬆️",
+      "color": "#2f80ed",
+      "cmd": "builtin:keys",
+      "args": "win+up",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "jan-dir",
+      "label": "Metade direita",
+      "icon": "➡️",
+      "color": "#2f80ed",
+      "cmd": "builtin:keys",
+      "args": "win+right",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "jan-min",
+      "label": "Minimizar",
+      "icon": "⬇️",
+      "color": "#2f80ed",
+      "cmd": "builtin:keys",
+      "args": "win+down",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "area-ant",
+      "label": "Área anterior",
+      "icon": "◀️",
+      "color": "#6d5bd0",
+      "cmd": "builtin:keys",
+      "args": "ctrl+win+left",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "area-prox",
+      "label": "Próxima área",
+      "icon": "▶️",
+      "color": "#6d5bd0",
+      "cmd": "builtin:keys",
+      "args": "ctrl+win+right",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "area-nova",
+      "label": "Nova área",
+      "icon": "➕",
+      "color": "#6d5bd0",
+      "cmd": "builtin:keys",
+      "args": "ctrl+win+d",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "area-fechar",
+      "label": "Fechar área",
+      "icon": "➖",
+      "color": "#6d5bd0",
+      "cmd": "builtin:keys",
+      "args": "ctrl+win+f4",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "jan-ver",
+      "label": "Ver janelas",
+      "icon": "🗂️",
+      "color": "#1db954",
+      "cmd": "C:\\CAMINHO\\WindowSwitcher.exe",
+      "toggle": false,
+      "subPage": "janelas-lista",
+      "subPageHold": false
+    },
+    {
+      "id": "jan-ultima",
+      "label": "Última janela",
+      "icon": "🔄",
+      "color": "#1db954",
+      "cmd": "builtin:keys",
+      "args": "alt+tab",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "jan-desktop",
+      "label": "Mostrar desktop",
+      "icon": "🖥️",
+      "color": "#1db954",
+      "cmd": "builtin:keys",
+      "args": "win+d",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "jan-layout",
+      "label": "Layouts",
+      "icon": "🔲",
+      "color": "#1db954",
+      "cmd": "builtin:keys",
+      "args": "win+z",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "window-go",
+      "label": "Ir para janela",
+      "icon": "🗂️",
+      "color": "#1db954",
+      "cmd": "C:\\CAMINHO\\WindowSwitcher.exe",
+      "args": "{value}",
+      "toggle": false,
+      "subPageHold": false,
+      "value": {
+        "min": 0,
+        "max": 4294967295,
+        "step": 1
+      }
+    }
+  ]
+}
