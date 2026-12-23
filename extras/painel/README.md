@@ -4,7 +4,7 @@ As páginas e os atalhos que servem em todos os computadores, para usar com o Ph
 
 | Página | O que tem |
 |---|---|
-| Botões | Spotify, Jogos, Claude, Brave, VS Code, print da tela, bloquear o PC e modo foco |
+| Botões | Spotify, Jogos, Claude, Brave, VS Code, print da tela, bloquear o PC, modo foco e câmera |
 | Meu painel (inicial) | Hora, clima, uso do PC, mídia tocando, volume do Spotify e do Brave e o som do PC no celular |
 | Janelas | Posição da janela, áreas de trabalho e **Ver janelas** |
 | Escolher janela (subpágina) | A lista de janelas abertas: tocar em uma traz ela para a frente ([como funciona](../window-switcher/README.md)) |
@@ -13,8 +13,9 @@ As páginas e os atalhos que servem em todos os computadores, para usar com o Ph
 
 ## Como usar
 
-1. Compile os quatro programas com os `build.ps1` das pastas [window-switcher](../window-switcher),
-   [claude-call](../claude-call), [claude-sessions](../claude-sessions) e [focus-mode](../focus-mode).
+1. Compile os cinco programas com os `build.ps1` das pastas [window-switcher](../window-switcher),
+   [claude-call](../claude-call), [claude-sessions](../claude-sessions), [focus-mode](../focus-mode) e
+   [phone-camera](../phone-camera).
 2. Em `painel.json`, troque `C:\\CAMINHO\\` pelos caminhos do seu PC.
 3. Nas configurações do PhoneBox, abra **Avançado**, guarde uma cópia do JSON e coloque nele as `pages`, os
    `shortcuts` e o `homePage` (dentro de `display`) deste arquivo. Depois clique em **Aplicar JSON** e em **Salvar**.
@@ -26,6 +27,10 @@ As páginas e os atalhos que servem em todos os computadores, para usar com o Ph
 O cartão **Som do PC no celular**, no Meu painel, toca no celular o que toca no PC, por exemplo em um fone Bluetooth
 conectado ao celular. Antes, ligue a permissão de ouvir o PC nas configurações do PhoneBox (`allowListening`, dentro de
 `controls`, no JSON avançado). Ainda falta confirmar com um fone no celular.
+
+## Celular como webcam
+
+O botão Câmera abre o Iriun Webcam no PC: [como usar](../phone-camera/README.md).
 
 ## Aviso do WhatsApp
 
