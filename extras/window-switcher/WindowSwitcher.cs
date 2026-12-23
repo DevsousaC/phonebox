@@ -1,6 +1,7 @@
 // Lists the open windows for PhoneBox (pushed value "window-switcher") and brings one to the front.
 // Usage: WindowSwitcher.exe        only refreshes the list
 //        WindowSwitcher.exe <id>   brings window <id> to the front, then refreshes the list
+//        WindowSwitcher.exe max    maximizes the front window (Win+Up only moves a snapped one to the top half)
 // Talks only to the PhoneBox agent on this computer. The list expires by itself after 10 minutes.
 using System;
 using System.Collections.Generic;
@@ -106,6 +107,16 @@ static class WindowSwitcher
     static int Main(string[] a)
     {
         long id;
+        if (a.Length > 0 && a[0] == "max")
+        {
+            long front = GetForegroundWindow().ToInt64();
+            var all = List();
+            // with the taskbar in front, use the topmost open window
+            var w = all.Find(x => x.Id == front) ?? all.Find(x => !x.Min);
+            if (w == null) return 1;
+            ShowWindow(new IntPtr(w.Id), 3);
+            return 0;
+        }
         if (a.Length > 0 && long.TryParse(a[0], out id) && id > 0)
         {
             var w = List().Find(x => x.Id == id);   // only a window that is in the list

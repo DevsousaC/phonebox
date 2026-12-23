@@ -321,8 +321,8 @@
       "icon": "⬆️",
       "color": "#2f80ed",
       "iconSize": "l",
-      "cmd": "builtin:keys",
-      "args": "win+up",
+      "cmd": "C:\\CAMINHO\\WindowSwitcher.exe",
+      "args": "max",
       "toggle": false,
       "subPageHold": false
     },
