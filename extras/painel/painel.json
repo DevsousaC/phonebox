@@ -188,56 +188,6 @@
           }
         }
       ]
-    },
-    {
-      "id": "painel-de-udio",
-      "title": "Painel de áudio",
-      "icon": "🎛️",
-      "enabled": true,
-      "widgets": [
-        {
-          "id": "audio-mixer",
-          "type": "audio-mixer",
-          "x": 0,
-          "y": 0,
-          "w": 6,
-          "h": 6,
-          "options": {
-            "title": "",
-            "application": "",
-            "layout": "horizontal",
-            "routeOutput": false,
-            "meterStyle": "bar"
-          }
-        },
-        {
-          "id": "microphone",
-          "type": "microphone",
-          "x": 6,
-          "y": 0,
-          "w": 6,
-          "h": 3,
-          "options": {
-            "title": "",
-            "device": "",
-            "layout": "classic"
-          }
-        },
-        {
-          "id": "media-remote",
-          "type": "media-remote",
-          "x": 6,
-          "y": 3,
-          "w": 6,
-          "h": 3,
-          "options": {
-            "title": "",
-            "hideTitle": false,
-            "player": "",
-            "showSources": false
-          }
-        }
-      ]
     }
   ],
   "shortcuts": [

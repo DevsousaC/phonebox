@@ -8,7 +8,6 @@ As páginas e os atalhos que servem em todos os computadores, para usar com o Ph
 | Meu painel (inicial) | Hora, clima, uso do PC, mídia tocando e volume do Spotify e do Brave |
 | Janelas | Posição da janela, áreas de trabalho e **Ver janelas** |
 | Escolher janela (subpágina) | A lista de janelas abertas: tocar em uma traz ela para a frente ([como funciona](../window-switcher/README.md)) |
-| Painel de áudio | Volume por programa, microfone e controle de mídia |
 
 ## Como usar
 
