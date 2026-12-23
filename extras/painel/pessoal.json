@@ -1,0 +1,53 @@
+{
+  "pages": [
+    {
+      "id": "jogos",
+      "title": "Jogos",
+      "icon": "🎮",
+      "enabled": true,
+      "widgets": [
+        {
+          "id": "shortcuts",
+          "type": "shortcuts",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 6,
+          "options": { "columns": 2, "ids": ["lol", "valorant", "steam", "epic"] }
+        }
+      ]
+    }
+  ],
+  "shortcuts": [
+    {
+      "id": "lol",
+      "label": "League of Legends",
+      "icon": "⚔️",
+      "color": "#c89b3c",
+      "cmd": "C:\\Riot Games\\VALORANT\\Riot Client\\RiotClientServices.exe",
+      "args": "--launch-product=league_of_legends --launch-patchline=live"
+    },
+    {
+      "id": "valorant",
+      "label": "VALORANT",
+      "icon": "🎯",
+      "color": "#ff4655",
+      "cmd": "C:\\Riot Games\\VALORANT\\Riot Client\\RiotClientServices.exe",
+      "args": "--launch-product=valorant --launch-patchline=live"
+    },
+    {
+      "id": "steam",
+      "label": "Steam",
+      "icon": "🎮",
+      "color": "#1b6fa8",
+      "cmd": "C:\\Program Files (x86)\\Steam\\Steam.exe"
+    },
+    {
+      "id": "epic",
+      "label": "Epic Games",
+      "icon": "🕹️",
+      "color": "#6b7280",
+      "cmd": "C:\\Program Files\\Epic Games\\Launcher\\Portal\\Binaries\\Win64\\EpicGamesLauncher.exe"
+    }
+  ]
+}
