@@ -21,7 +21,7 @@
             "ids": [
               "spotify",
               "obs-studio",
-              "claude-app",
+              "claude-menu",
               "brave",
               "vscode",
               "snip",
@@ -183,8 +183,33 @@
           "w": 12,
           "h": 6,
           "options": {
-            "html": "<style>\nbody{overflow-y:auto!important}\n#g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:2px}\nbutton{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;min-height:76px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);overflow:hidden;cursor:pointer}\nbutton:active{background:rgba(45,212,191,.3)}\n.on{border:2px solid #2dd4bf;background:rgba(45,212,191,.14)}\n.min{opacity:.6}\ni{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:700 18px sans-serif;color:#fff}\nspan{min-width:0}\nb,small{display:block;overflow:hidden;text-overflow:ellipsis}\nb{font-size:14px;white-space:nowrap}\nsmall{font-size:12px;line-height:1.25;color:#b6c0ca;max-height:2.5em}\n#v{text-align:center;padding:30px;color:#b6c0ca}\n</style>\n<div id=\"g\"></div><div id=\"v\"></div>\n<script>\nvar pt = /^pt/i.test(navigator.language);\nvar T = pt\n  ? { empty: 'Toque em Atualizar para ver as janelas', refresh: 'Atualizar', hint: 'Ler as janelas de novo', min: '(minimizada) ' }\n  : { empty: 'Tap Refresh to see the windows', refresh: 'Refresh', hint: 'Read the windows again', min: '(minimized) ' };\n// nicer names for some process names; any other is shown as it is\nvar names = { brave: 'Brave', chrome: 'Chrome', msedge: 'Edge', firefox: 'Firefox', explorer: 'Explorer', Code: 'VS Code', obs64: 'OBS', WindowsTerminal: 'Terminal' };\nvar g = document.getElementById('g'), v = document.getElementById('v');\nv.textContent = T.empty;\nfunction colour(s) { for (var h = 0, i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return 'hsl(' + h + ',55%,42%)'; }\nfunction el(tag, text, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }\nfunction card(letter, app, title, cls, tap) {\n  var b = el('button', '', cls), i = el('i', letter), s = el('span');\n  i.style.background = colour(app);\n  s.append(el('b', app), el('small', title));\n  b.append(i, s);\n  b.onclick = tap;\n  g.append(b);\n}\nphonebox.on('push', function (p) {\n  p = (p && p.items) || p || {};\n  var d = p['window-switcher'];\n  d = d && (d.data || d);\n  var list = (d && d.items) || [];\n  g.textContent = '';\n  v.style.display = list.length ? 'none' : '';\n  list.forEach(function (w) {\n    var a = String(w.label).split('\\u00a6'), x = String(w.value), id = parseInt(x, 10), mark = x.slice(-1);\n    var app = names[a[0]] || a[0] || '?';\n    card(app.charAt(0).toUpperCase(), app, (mark === '-' ? T.min : '') + a.slice(1).join(' '),\n      mark === '*' ? 'on' : mark === '-' ? 'min' : '', function () { phonebox.run('window-go', id); });\n  });\n  card('\\u21bb', T.refresh, T.hint, '', function () { phonebox.run('window-go'); });\n});\n</script>\n",
+            "html": "<style>\nhtml,body{height:100%}\n::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.25);border-radius:2px}\nbody{margin:0;color:#eef2f6}\n#w{box-sizing:border-box;height:100%;display:flex;flex-direction:column;padding:2px 4px 4px}\n#t{display:flex;align-items:center;justify-content:space-between;height:44px;margin-bottom:8px;flex:none}\n#n{font-size:15px;font-weight:600;color:#9fb0bf;padding:7px 12px;border-radius:12px;background:rgba(10,14,18,.85)}\nbutton{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}\n#r{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:22px;font-size:15px;font-weight:600;color:#8ff0bd;background:#12291f;border:1px solid rgba(110,231,168,.4)}\n#r:active{background:#1d4634}\n#r svg{width:20px;height:20px}\n.go svg{animation:s .8s linear infinite}\n@keyframes s{to{transform:rotate(360deg)}}\n#g{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:grid;gap:8px;grid-auto-rows:minmax(92px,1fr);grid-template-columns:repeat(3,minmax(0,1fr))}\n#g.few{grid-template-columns:repeat(2,minmax(0,1fr))}\n#g.one{grid-template-columns:minmax(0,1fr)}\n.c{position:relative;display:flex;align-items:center;gap:12px;padding:10px 14px 10px 12px;border-radius:18px;border:1px solid;overflow:hidden}\n.c:active{filter:brightness(1.5)}\n.k{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center}\n.k svg{width:28px;height:28px}\n.x{min-width:0;flex:1}\n.x b,.x small{display:block;overflow:hidden}\n.x b{font-size:17px;font-weight:650;line-height:1.25;white-space:nowrap;text-overflow:ellipsis}\n.x small{margin-top:2px;font-size:13px;line-height:1.3;color:#b9c4ce;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}\n.few .k,.one .k{width:60px;height:60px;border-radius:17px}\n.few .k svg,.one .k svg{width:34px;height:34px}\n.few b,.one b{font-size:20px}\n.few small,.one small{font-size:15px}\n.on{border:2px solid #6ee7a8!important;box-shadow:inset 0 0 26px rgba(110,231,168,.16)}\n.on .x small{color:#dbe5ec}\n.p{position:absolute;top:8px;right:10px;font-size:11px;font-weight:700;color:#07140d;background:#6ee7a8;border-radius:9px;padding:2px 8px}\n.on .x b{padding-right:62px}\n.min{border-style:dashed!important}\n.min .k,.min .x{opacity:.65}\n#v{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#9fb0bf;font-size:17px;text-align:center}\n#v svg{width:56px;height:56px;color:#6ee7a8;opacity:.8}\n</style>\n<div id=\"w\"><div id=\"t\"><span id=\"n\"></span><button id=\"r\"></button></div><div id=\"g\"></div><div id=\"v\"></div></div>\n<script>\nvar pt=/^pt/i.test(navigator.language);\nvar T=pt?{refresh:'Atualizar',empty:'Toque em Atualizar para ver as janelas',front:'Na frente',one:' janela aberta',many:' janelas abertas',title:'Janelas',min:'Minimizada',win:'Janela',app:'Aplicativo'}\n :{refresh:'Refresh',empty:'Tap Refresh to see the windows',front:'In front',one:' open window',many:' open windows',title:'Windows',min:'Minimized',win:'Window',app:'App'};\nvar F='<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M3 9h18\"/>';\nvar I={\n win:F,\n brave:'<path d=\"M12 2.8 19 5l1 4-1.6 6.500L12 21l-6.4-5.500L4 9l1-4z\"/><path d=\"M8.5 9.500l2 1M15.5 9.500l-2 1M12 12v2.500M10 16.500l2-1.3 2 1.3\"/>',\n chrome:'<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"3.6\"/><path d=\"M12 8.400h8M8.9 13.800l-4-6.900M15.1 13.800l-4 7\"/>',\n globe:'<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18\"/>',\n spotify:'<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M7 9.600c3.6-1 7.2-.7 10.2 1M7.6 12.800c2.9-.8 5.8-.5 8.3.9M8.3 15.800c2.2-.5 4.3-.3 6.2.7\"/>',\n code:'<path d=\"M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14\"/>',\n claude:'<path d=\"M12 3v18M3 12h18M5.6 5.600l12.8 12.800M18.4 5.6 5.6 18.4\"/>',\n folder:'<path d=\"M3 7.500A2.5 2.5 0 0 1 5.5 5H9l2.5 2.800h7A2.5 2.5 0 0 1 21 10.300v6.200a2.5 2.5 0 0 1-2.5 2.500h-13A2.5 2.5 0 0 1 3 16.500z\"/>',\n term:'<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M7 9l3 3-3 3M12.5 15H17\"/>',\n rec:'<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"3.5\" fill=\"currentColor\"/>',\n chat:'<path d=\"M21 11.500a8 8 0 0 1-8.5 8 9 9 0 0 1-3.7-.8L4 20l1.3-4.200A8 8 0 0 1 4 11.500a8.3 8.3 0 0 1 8.5-8 8.3 8.3 0 0 1 8.5 8z\"/><path d=\"M9 11.500h.01M12.5 11.500h.01M16 11.500h.01\"/>',\n game:'<path d=\"M7.5 7h9a5 5 0 0 1 4.9 4.200l.6 4a2.6 2.6 0 0 1-4.6 2L15.5 15h-7l-1.9 2.200a2.6 2.6 0 0 1-4.6-2l.6-4A5 5 0 0 1 7.5 7z\"/><path d=\"M8 9.800v3M6.5 11.300h3M15.5 10.500h.01M17.5 12.300h.01\"/>',\n gear:'<path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/>',\n note:'<path d=\"M6 3h8.500L19 7.500V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/><path d=\"M8 11h7M8 15h5\"/>',\n ref:'<path d=\"M20 11a8 8 0 0 0-14.5-3.500L4 9.500M4 4.500v5h5M4 13a8 8 0 0 0 14.5 3.500L20 14.500M20 19.500v-5h-5\"/>'\n};\n// process: [name, icon, colour, other names the program puts at the end of its title]\nvar A={\n brave:['Brave','brave','#ff8a5c'],chrome:['Chrome','chrome','#7cc0ff','Google Chrome'],msedge:['Edge','globe','#5fd6e0','Microsoft Edge'],\n firefox:['Firefox','globe','#ffa657','Mozilla Firefox'],spotify:['Spotify','spotify','#5fe08e','Spotify Premium','Spotify Free'],\n code:['VS Code','code','#6cb6ff','Visual Studio Code'],claude:['Claude','claude','#f0a07c'],\n explorer:[pt?'Pasta':'Explorer','folder','#ffd166','Explorador de Arquivos','File Explorer'],\n windowsterminal:['Terminal','term','#b9a8ff'],powershell:['PowerShell','term','#8fb4ff','Windows PowerShell'],cmd:['Terminal','term','#b9a8ff'],\n obs64:['OBS','rec','#c9d1d9'],discord:['Discord','chat','#a5b0ff'],whatsapp:['WhatsApp','chat','#5fe08e'],\n steam:['Steam','game','#8ecbff'],steamwebhelper:['Steam','game','#8ecbff'],epicgameslauncher:['Epic Games','game','#d5dbe1'],\n 'riot client':['Riot','game','#ff7b86','Riot Client'],riotclientservices:['Riot','game','#ff7b86','Riot Client'],leagueclientux:['LoL','game','#e8c46a','League of Legends'],\n systemsettings:[pt?'Ajustes':'Settings','gear','#aebccb','Configurações','Settings'],notepad:[pt?'Bloco de Notas':'Notepad','note','#8fd3ff','Notepad','Bloco de Notas']\n};\nvar $=function(i){return document.getElementById(i)},g=$('g'),v=$('v'),n=$('n'),r=$('r'),timer;\n// only the fixed drawings above are set as HTML; window titles are always set as text\nfunction svg(k){return '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\">'+I[k]+'</svg>'}\nfunction el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}\nfunction info(proc,title){\n var k=proc.toLowerCase();\n if(Object.prototype.hasOwnProperty.call(A,k))return A[k];\n if(k==='applicationframehost')return [title.split(/ [-\\u2013\\u2014] /).pop()||T.app,'win','#aebccb'];\n return [proc?proc.charAt(0).toUpperCase()+proc.slice(1):T.win,'win','#aebccb'];\n}\nfunction tidy(title,a){\n var s=title.replace(/[\\u200b-\\u200f\\u202a-\\u202e]/g,'').replace(/\\s+/g,' ').trim(),names=[a[0]].concat(a.slice(3)).map(function(x){return x.toLowerCase()});\n var p=s.split(/ [-\\u2013\\u2014] /);\n while(p.length&&names.indexOf(p[p.length-1].trim().toLowerCase())>=0){s=s.slice(0,s.length-p.pop().length).replace(/ [-\\u2013\\u2014] $/,'')}\n return s;\n}\nfunction busy(b){r.classList.toggle('go',b);clearTimeout(timer);if(b)timer=setTimeout(function(){busy(false)},4000)}\nr.innerHTML=svg('ref');r.append(el('span','',T.refresh));\nr.onclick=function(){busy(true);phonebox.run('window-go')};\nv.innerHTML=svg('win');v.append(el('span','',T.empty));\nfunction front(b){var o=g.querySelector('.on');if(o){o.classList.remove('on');var q=o.querySelector('.p');if(q)q.remove()}b.classList.remove('min');b.classList.add('on');b.append(el('span','p',T.front))}\nfunction draw(l){\n busy(false);g.scrollTop=0;g.textContent='';\n g.className=l.length===1?'one':l.length<=4?'few':'';\n g.style.display=l.length?'':'none';v.style.display=l.length?'none':'flex';\n n.textContent=l.length?l.length+(l.length>1?T.many:T.one):T.title;\n l.forEach(function(w){\n  var s=String(w.label),i=s.indexOf('\\u00a6'),proc=i<0?'':s.slice(0,i),title=s.slice(i+1),x=String(w.value),id=parseInt(x,10),m=x.slice(-1);\n  var a=info(proc,title),b=el('button','c'+(m==='-'?' min':'')),k=el('span','k'),t=el('span','x');\n  b.style.background='linear-gradient(135deg,'+a[2]+'2e,'+a[2]+'0d)';b.style.borderColor=a[2]+'59';\n  k.style.background=a[2]+'26';k.style.color=a[2];k.innerHTML=svg(a[1]);\n  t.append(el('b','',a[0]),el('small','',(m==='-'?T.min:'')+(m==='-'&&tidy(title,a)?' \\u00b7 ':'')+tidy(title,a)));\n  b.append(k,t);if(m==='*')front(b);\n  b.onclick=function(){front(b);phonebox.run('window-go',id)};\n  g.append(b);\n });\n}\ndraw([]);\nphonebox.on('push',function(p){p=(p&&p.items)||p||{};var d=p['window-switcher'];d=d&&(d.data||d);draw((d&&d.items)||[])});\n</script>\n",
             "transparent": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "claude",
+      "title": "Claude",
+      "icon": "🤖",
+      "enabled": true,
+      "subPage": true,
+      "widgets": [
+        {
+          "id": "shortcuts",
+          "type": "shortcuts",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 6,
+          "options": {
+            "columns": 3,
+            "ids": [
+              "claude-chamada",
+              "claude-mic",
+              "claude-app"
+            ]
           }
         }
       ]
@@ -260,11 +285,44 @@
       "subPageHold": false
     },
     {
-      "id": "claude-app",
+      "id": "claude-menu",
       "label": "Claude",
       "icon": "🤖",
       "color": "#d97757",
+      "cmd": "",
+      "toggle": false,
+      "subPage": "claude",
+      "subPageHold": false
+    },
+    {
+      "id": "claude-app",
+      "label": "Abrir o Claude",
+      "icon": "🤖",
+      "color": "#d97757",
+      "iconSize": "l",
       "cmd": "shell:AppsFolder\\Claude_pzs8sxrjxfjjc!Claude",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "claude-chamada",
+      "label": "Conversa",
+      "icon": "📞",
+      "color": "#d97757",
+      "iconSize": "l",
+      "cmd": "C:\\CAMINHO\\ClaudeCall.exe",
+      "args": "call",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "claude-mic",
+      "label": "Microfone",
+      "icon": "🎙️",
+      "color": "#d97757",
+      "iconSize": "l",
+      "cmd": "C:\\CAMINHO\\ClaudeCall.exe",
+      "args": "mic",
       "toggle": false,
       "subPageHold": false
     },
