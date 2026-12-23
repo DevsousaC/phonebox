@@ -1,4 +1,7 @@
 {
+  "display": {
+    "homePage": "meu-painel"
+  },
   "pages": [
     {
       "id": "deck",
@@ -235,95 +238,6 @@
           }
         }
       ]
-    },
-    {
-      "id": "controles-do-computador",
-      "title": "Controles do computador",
-      "icon": "🎛️",
-      "enabled": true,
-      "widgets": [
-        {
-          "id": "app-dock",
-          "type": "app-dock",
-          "x": 0,
-          "y": 0,
-          "w": 6,
-          "h": 6,
-          "options": {
-            "title": "",
-            "ids": []
-          }
-        },
-        {
-          "id": "brightness",
-          "type": "brightness",
-          "x": 6,
-          "y": 0,
-          "w": 6,
-          "h": 3,
-          "options": {
-            "title": "",
-            "device": ""
-          }
-        },
-        {
-          "id": "audio-profiles",
-          "type": "audio-profiles",
-          "x": 6,
-          "y": 3,
-          "w": 6,
-          "h": 3,
-          "options": {
-            "title": ""
-          }
-        }
-      ]
-    },
-    {
-      "id": "painel-de-m-sica",
-      "title": "Painel de música",
-      "icon": "🎛️",
-      "enabled": true,
-      "widgets": [
-        {
-          "id": "media-remote",
-          "type": "media-remote",
-          "x": 0,
-          "y": 0,
-          "w": 6,
-          "h": 6,
-          "options": {
-            "title": "",
-            "hideTitle": false,
-            "player": "",
-            "showSources": false
-          }
-        },
-        {
-          "id": "media-queue",
-          "type": "media-queue",
-          "x": 6,
-          "y": 0,
-          "w": 6,
-          "h": 3,
-          "options": {
-            "title": "",
-            "covers": true,
-            "controls": true
-          }
-        },
-        {
-          "id": "soundboard",
-          "type": "soundboard",
-          "x": 6,
-          "y": 3,
-          "w": 6,
-          "h": 3,
-          "options": {
-            "title": ""
-          }
-        }
-      ]
     }
   ],
   "shortcuts": [
@@ -395,6 +309,7 @@
       "label": "Metade esquerda",
       "icon": "⬅️",
       "color": "#2f80ed",
+      "iconSize": "l",
       "cmd": "builtin:keys",
       "args": "win+left",
       "toggle": false,
@@ -405,6 +320,7 @@
       "label": "Maximizar",
       "icon": "⬆️",
       "color": "#2f80ed",
+      "iconSize": "l",
       "cmd": "builtin:keys",
       "args": "win+up",
       "toggle": false,
@@ -415,6 +331,7 @@
       "label": "Metade direita",
       "icon": "➡️",
       "color": "#2f80ed",
+      "iconSize": "l",
       "cmd": "builtin:keys",
       "args": "win+right",
       "toggle": false,
@@ -425,6 +342,7 @@
       "label": "Minimizar",
       "icon": "⬇️",
       "color": "#2f80ed",
+      "iconSize": "l",
       "cmd": "builtin:keys",
       "args": "win+down",
       "toggle": false,
@@ -435,6 +353,7 @@
       "label": "Área anterior",
       "icon": "◀️",
       "color": "#6d5bd0",
+      "iconSize": "l",
       "cmd": "builtin:keys",
       "args": "ctrl+win+left",
       "toggle": false,
@@ -445,6 +364,7 @@
       "label": "Próxima área",
       "icon": "▶️",
       "color": "#6d5bd0",
+      "iconSize": "l",
       "cmd": "builtin:keys",
       "args": "ctrl+win+right",
       "toggle": false,
@@ -455,6 +375,7 @@
       "label": "Nova área",
       "icon": "➕",
       "color": "#6d5bd0",
+      "iconSize": "l",
       "cmd": "builtin:keys",
       "args": "ctrl+win+d",
       "toggle": false,
@@ -465,6 +386,7 @@
       "label": "Fechar área",
       "icon": "➖",
       "color": "#6d5bd0",
+      "iconSize": "l",
       "cmd": "builtin:keys",
       "args": "ctrl+win+f4",
       "toggle": false,
@@ -475,6 +397,7 @@
       "label": "Ver janelas",
       "icon": "🗂️",
       "color": "#1db954",
+      "iconSize": "l",
       "cmd": "C:\\CAMINHO\\WindowSwitcher.exe",
       "toggle": false,
       "subPage": "janelas-lista",
@@ -485,6 +408,7 @@
       "label": "Última janela",
       "icon": "🔄",
       "color": "#1db954",
+      "iconSize": "l",
       "cmd": "builtin:keys",
       "args": "alt+tab",
       "toggle": false,
@@ -495,6 +419,7 @@
       "label": "Mostrar desktop",
       "icon": "🖥️",
       "color": "#1db954",
+      "iconSize": "l",
       "cmd": "builtin:keys",
       "args": "win+d",
       "toggle": false,
@@ -505,6 +430,7 @@
       "label": "Layouts",
       "icon": "🔲",
       "color": "#1db954",
+      "iconSize": "l",
       "cmd": "builtin:keys",
       "args": "win+z",
       "toggle": false,
