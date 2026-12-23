@@ -5,17 +5,19 @@ As páginas e os atalhos que servem em todos os computadores, para usar com o Ph
 | Página | O que tem |
 |---|---|
 | Botões | Spotify, OBS, Claude, Brave, VS Code, print da tela e bloquear o PC |
-| Meu painel | Hora, clima, uso do PC, mídia tocando e volume do Spotify e do Brave |
+| Meu painel (inicial) | Hora, clima, uso do PC, mídia tocando e volume do Spotify e do Brave |
 | Janelas | Posição da janela, áreas de trabalho e **Ver janelas** |
 | Escolher janela (subpágina) | A lista de janelas abertas: tocar em uma traz ela para a frente ([como funciona](../window-switcher/README.md)) |
-| Áudio, controles do computador e música | As páginas do visual *Painel de controle* do PhoneBox |
+| Painel de áudio | Volume por programa, microfone e controle de mídia |
 
 ## Como usar
 
 1. Compile o `WindowSwitcher.exe` com o [build.ps1](../window-switcher/build.ps1).
 2. Em `painel.json`, troque `C:\\CAMINHO\\` pelos caminhos do seu PC.
-3. Nas configurações do PhoneBox, abra **Avançado**, guarde uma cópia do JSON e coloque nele as `pages` e os
-   `shortcuts` deste arquivo. Depois clique em **Aplicar JSON** e em **Salvar**.
+3. Nas configurações do PhoneBox, abra **Avançado**, guarde uma cópia do JSON e coloque nele as `pages`, os
+   `shortcuts` e o `homePage` (dentro de `display`) deste arquivo. Depois clique em **Aplicar JSON** e em **Salvar**.
+4. Em **Atalhos**, envie a imagem de cada botão da página Janelas: o nome do arquivo em [icones](icones) é o id do
+   atalho.
 
 O arquivo não tem chaves, endereços nem dados de conta. Não envie o seu `config.json` inteiro para um repositório: ele
 guarda senhas e chaves.
