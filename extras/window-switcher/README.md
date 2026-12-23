@@ -34,6 +34,11 @@ In the JSON, the second key looks like this:
   "value": { "min": 0, "max": 4294967295, "step": 1 } }
 ```
 
+### Optional: a real Maximize key
+
+`Win+Up` only moves a window that is snapped to a side to the top half of the screen. For a key that always fills the
+screen, use the same program with `max` as its argument: it maximizes the window in front.
+
 ## How it works
 
 A tap on **Show windows** runs the program once: it reads the open windows, pushes them to
@@ -51,4 +56,5 @@ the program checks that it is one of the windows in the list, brings it to the f
 
 Escolha no celular uma janela aberta no PC e ela vem para a frente. Compile com `build.ps1`, crie uma subpágina com um
 widget **HTML personalizado** usando o conteúdo de `widget.html` e crie os dois atalhos da tabela acima. O texto do
-widget aparece em português quando o celular está em português.
+widget aparece em português quando o celular está em português. Um atalho com o argumento `max` maximiza de verdade a
+janela da frente.
