@@ -17,7 +17,7 @@
           "w": 12,
           "h": 6,
           "options": {
-            "columns": 4,
+            "columns": 5,
             "ids": [
               "spotify",
               "obs-studio",
@@ -26,7 +26,8 @@
               "vscode",
               "snip",
               "lock",
-              "focus"
+              "focus",
+              "camera"
             ]
           }
         }
@@ -602,6 +603,15 @@
       "cmd": "C:\\CAMINHO\\FocusMode.exe",
       "args": "stop",
       "color": "#8b7cf6",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "camera",
+      "label": "Câmera",
+      "icon": "📷",
+      "cmd": "C:\\CAMINHO\\PhoneCamera.exe",
+      "color": "#1fa67a",
       "toggle": false,
       "subPageHold": false
     }
