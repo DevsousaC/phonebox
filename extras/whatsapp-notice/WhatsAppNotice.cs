@@ -64,7 +64,7 @@ static class WhatsAppNotice
                         string key = n.Id + "|" + n.CreationTime.Ticks;
                         current.Add(key);
                         // the ones that were there at the start do not count
-                        if (seen != null && !seen.Contains(key)) Notify(Name(n));
+                        if (seen != null && !seen.Contains(key) && !Focus()) Notify(Name(n));
                     }
                     seen = current;
                     now = "running";
@@ -75,6 +75,15 @@ static class WhatsAppNotice
             Status("stopped");
         }
         return 0;
+    }
+
+    // focus mode is on: ../focus-mode keeps this event for as long as it runs
+    static bool Focus()
+    {
+        EventWaitHandle e;
+        if (!EventWaitHandle.TryOpenExisting("PhoneBoxFocus", out e)) return false;
+        e.Dispose();
+        return true;
     }
 
     // First line of the notification = name of the person or group. The other lines (the message) are not read.

@@ -25,7 +25,8 @@
               "brave",
               "vscode",
               "snip",
-              "lock"
+              "lock",
+              "focus"
             ]
           }
         }
@@ -234,6 +235,27 @@
               "claude-chamada",
               "claude-mic"
             ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "foco",
+      "title": "Modo foco",
+      "icon": "🎯",
+      "enabled": true,
+      "subPage": true,
+      "widgets": [
+        {
+          "id": "foco",
+          "type": "html",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 6,
+          "options": {
+            "transparent": true,
+            "html": "<style>\nhtml,body{height:100%}\nbody{margin:0;color:#eef2f6}\n#w{box-sizing:border-box;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:8px;text-align:center}\nh1{margin:0;font-size:22px;font-weight:650}\np{margin:0;font-size:15px;color:#aeb9c3}\n#k{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%;margin-top:8px}\nbutton{all:unset;box-sizing:border-box;cursor:pointer;border-radius:20px;text-align:center;-webkit-tap-highlight-color:transparent}\nbutton:active{filter:brightness(1.5)}\n.m{height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(139,124,246,.5);background:rgba(60,48,120,.45)}\n.m b{font-size:36px;line-height:1.1}.m span{font-size:14px;color:#cfc8fb}\n#on{display:none;flex-direction:column;align-items:center;gap:10px}\n#t{font-size:104px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:#c9c0ff}\n#f{height:64px;line-height:64px;padding:0 44px;font-size:19px;font-weight:700;background:#c4314b;margin-top:8px}\n.go #off{display:none}.go #on{display:flex}\n#off{width:100%}\n</style>\n<div id=\"w\"><div id=\"off\"><h1>Modo foco</h1><p>Silencia os avisos do Windows, do WhatsApp e do Teams</p><div id=\"k\"></div></div>\n<div id=\"on\"><p id=\"s\">Foco ligado</p><div id=\"t\"></div><button id=\"f\">Encerrar</button></div></div>\n<script>\nvar $=function(i){return document.getElementById(i)},w=$('w'),fim=null,trava=0;\nfunction z(n){return ('0'+n).slice(-2)}\nfunction draw(){\n var liga=fim!==null&&(fim===0||fim>Date.now());w.classList.toggle('go',liga);if(!liga)return;\n if(fim===0){$('t').textContent='Foco';$('s').textContent='Ligado até você encerrar';return}\n var s=Math.ceil((fim-Date.now())/1000),h=Math.floor(s/3600);$('t').textContent=(h?h+':'+z(Math.floor(s/60)%60):Math.floor(s/60))+':'+z(s%60);\n var d=new Date(fim);$('s').textContent='Foco até '+z(d.getHours())+':'+z(d.getMinutes());\n}\n[[25,'25','minutos'],[50,'50','minutos'],[90,'1h30','de foco'],[0,'∞','até eu encerrar']].forEach(function(o){\n var b=document.createElement('button'),n=document.createElement('b'),t=document.createElement('span');b.className='m';n.textContent=o[1];t.textContent=o[2];b.append(n,t);\n b.onclick=function(){if(Date.now()<trava)return;trava=Date.now()+4000;phonebox.run('focus-start',o[0])};$('k').append(b)});\n$('f').onclick=function(){if(Date.now()<trava)return;trava=Date.now()+2000;$('s').textContent='Encerrando…';phonebox.run('focus-stop')};\nphonebox.on('push',function(p){p=(p&&p.items)||p||{};var d=p.focus;d=d&&(d.data||d);var i=d&&d.items&&d.items[0];fim=i?+i.value:null;draw()});\nsetInterval(draw,500);draw();\n</script>\n"
           }
         }
       ]
@@ -547,6 +569,41 @@
         "max": 4294967295,
         "step": 1
       }
+    },
+    {
+      "id": "focus",
+      "label": "Modo foco",
+      "icon": "🎯",
+      "cmd": "",
+      "subPage": "foco",
+      "color": "#8b7cf6",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "focus-start",
+      "label": "Ligar o foco",
+      "icon": "🎯",
+      "cmd": "C:\\CAMINHO\\FocusMode.exe",
+      "args": "{value}",
+      "value": {
+        "min": 0,
+        "max": 600,
+        "step": 1
+      },
+      "color": "#8b7cf6",
+      "toggle": false,
+      "subPageHold": false
+    },
+    {
+      "id": "focus-stop",
+      "label": "Encerrar o foco",
+      "icon": "⏹️",
+      "cmd": "C:\\CAMINHO\\FocusMode.exe",
+      "args": "stop",
+      "color": "#8b7cf6",
+      "toggle": false,
+      "subPageHold": false
     }
   ]
 }
